@@ -2,6 +2,7 @@ package controller;
 
 import java.io.IOException;
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -49,8 +50,14 @@ public class EvenementServlet extends HttpServlet {
                 evenement.setDescription(request.getParameter("description"));
                 evenement.setLieu(request.getParameter("lieu"));
 
+                String dateTexte = request.getParameter("dateEvenement");
+
+                if (dateTexte == null || dateTexte.trim().isEmpty()) {
+                    throw new IllegalArgumentException("La date est obligatoire");
+                }
+
                 Timestamp date = Timestamp.valueOf(
-                    request.getParameter("dateEvenement").replace("T", " ") + ":00"
+                    LocalDateTime.parse(dateTexte)
                 );
 
                 evenement.setDateEvenement(date);
@@ -73,13 +80,16 @@ public class EvenementServlet extends HttpServlet {
 
                 long id = Long.parseLong(request.getParameter("id"));
                 evenementService.supprimer(id);
+
+            } else {
+                throw new IllegalArgumentException("Action invalide");
             }
 
             response.sendRedirect(request.getContextPath() + "/evenements");
 
         } catch (Exception e) {
 
-            request.setAttribute("erreur", e.getMessage());
+            request.setAttribute("erreur", "Erreur : " + e.getMessage());
             request.setAttribute("evenements", evenementService.lister());
 
             request.getRequestDispatcher("/WEB-INF/views/evenements.jsp")

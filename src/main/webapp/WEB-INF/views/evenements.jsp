@@ -1,12 +1,15 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ page import="java.util.List" %>
+<%@ page import="model.Evenement" %>
+<%@ page import="model.Club" %>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Gestion des Événements</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
@@ -28,7 +31,11 @@
 
     <h2>Ajouter un événement</h2>
 
-    <form action="${pageContext.request.contextPath}/evenements" method="post">
+    <p>${erreur}</p>
+
+    <form action="${pageContext.request.contextPath}/evenements"
+          method="post">
+
         <input type="hidden" name="action" value="ajouter">
 
         <label>Titre :</label>
@@ -49,9 +56,21 @@
         <label>Club :</label>
         <select name="clubId" required>
             <option value="">Choisir un club</option>
-            <c:forEach var="club" items="${clubs}">
-                <option value="${club.idClub}">${club.nom}</option>
-            </c:forEach>
+
+            <%
+                List<Club> clubs =
+                    (List<Club>) request.getAttribute("clubs");
+
+                if (clubs != null) {
+                    for (Club club : clubs) {
+            %>
+                <option value="${club.idClub}">
+                    ${club.nom}
+                </option>
+            <%
+                    }
+                }
+            %>
         </select>
 
         <button type="submit">Ajouter l'événement</button>
@@ -74,30 +93,48 @@
         </thead>
 
         <tbody>
-            <c:forEach var="evenement" items="${evenements}">
-                <tr>
-                    <td>${evenement.idEvenement}</td>
-                    <td>${evenement.titre}</td>
-                    <td>${evenement.description}</td>
-                    <td>${evenement.dateEvenement}</td>
-                    <td>${evenement.lieu}</td>
-                    <td>${evenement.capacite}</td>
-                    <td>${evenement.clubId}</td>
-                    <td>
-                        <form action="${pageContext.request.contextPath}/evenements"
-                              method="post">
-                            <input type="hidden" name="action" value="supprimer">
-                            <input type="hidden" name="id"
-                                   value="${evenement.idEvenement}">
-                            <button type="submit">Supprimer</button>
-                        </form>
 
-                        <a href="${pageContext.request.contextPath}/evenement-comites?idEvenement=${evenement.idEvenement}">
-                            Gérer les comités
-                        </a>
-                    </td>
-                </tr>
-            </c:forEach>
+            <%
+                List<Evenement> evenements =
+                    (List<Evenement>) request.getAttribute("evenements");
+
+                if (evenements != null) {
+                    for (Evenement evenement : evenements) {
+            %>
+
+            <tr>
+                <td>${evenement.idEvenement}</td>
+                <td>${evenement.titre}</td>
+                <td>${evenement.description}</td>
+                <td>${evenement.dateEvenement}</td>
+                <td>${evenement.lieu}</td>
+                <td>${evenement.capacite}</td>
+                <td>${evenement.clubId}</td>
+
+                <td>
+                    <form action="${pageContext.request.contextPath}/evenements"
+                          method="post">
+
+                        <input type="hidden" name="action"
+                               value="supprimer">
+
+                        <input type="hidden" name="id"
+                               value="${evenement.idEvenement}">
+
+                        <button type="submit">Supprimer</button>
+                    </form>
+
+                    <a href="${pageContext.request.contextPath}/evenement-comites?idEvenement=${evenement.idEvenement}">
+                        Gérer les comités
+                    </a>
+                </td>
+            </tr>
+
+            <%
+                    }
+                }
+            %>
+
         </tbody>
     </table>
 

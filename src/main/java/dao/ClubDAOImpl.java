@@ -1,9 +1,11 @@
 package dao;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-
 import model.Club;
 import util.DBConnection;
 
@@ -23,15 +25,14 @@ public class ClubDAOImpl implements ClubDAO {
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de l'ajout du club : " + e.getMessage(), e);
         }
     }
 
     @Override
     public List<Club> lister() {
         List<Club> clubs = new ArrayList<>();
-
-        String sql = "SELECT * FROM club";
+        String sql = "SELECT id_club, nom, description, date_creation FROM club ORDER BY id_club ASC";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql);
@@ -44,12 +45,11 @@ public class ClubDAOImpl implements ClubDAO {
                     rs.getString("description"),
                     rs.getDate("date_creation")
                 );
-
                 clubs.add(club);
             }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de la récupération des clubs : " + e.getMessage(), e);
         }
 
         return clubs;
@@ -57,7 +57,7 @@ public class ClubDAOImpl implements ClubDAO {
 
     @Override
     public Club trouverParId(long id) {
-        String sql = "SELECT * FROM club WHERE id_club = ?";
+        String sql = "SELECT id_club, nom, description, date_creation FROM club WHERE id_club = ?";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -76,7 +76,7 @@ public class ClubDAOImpl implements ClubDAO {
             }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de la recherche du club : " + e.getMessage(), e);
         }
 
         return null;
@@ -84,7 +84,7 @@ public class ClubDAOImpl implements ClubDAO {
 
     @Override
     public void modifier(Club club) {
-        String sql = "UPDATE club SET nom=?, description=?, date_creation=? WHERE id_club=?";
+        String sql = "UPDATE club SET nom = ?, description = ?, date_creation = ? WHERE id_club = ?";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -97,13 +97,13 @@ public class ClubDAOImpl implements ClubDAO {
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de la modification du club : " + e.getMessage(), e);
         }
     }
 
     @Override
     public void supprimer(long id) {
-        String sql = "DELETE FROM club WHERE id_club=?";
+        String sql = "DELETE FROM club WHERE id_club = ?";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -112,7 +112,7 @@ public class ClubDAOImpl implements ClubDAO {
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de la suppression du club : " + e.getMessage(), e);
         }
     }
 }
