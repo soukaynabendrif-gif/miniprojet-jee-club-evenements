@@ -24,6 +24,9 @@ public class InscriptionServlet extends HttpServlet {
                          HttpServletResponse response)
             throws ServletException, IOException {
 
+        request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
+
         request.setAttribute("inscriptions", inscriptionService.lister());
 
         request.getRequestDispatcher("/WEB-INF/views/inscriptions.jsp")
@@ -36,6 +39,7 @@ public class InscriptionServlet extends HttpServlet {
             throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
 
         String action = request.getParameter("action");
 
@@ -64,9 +68,20 @@ public class InscriptionServlet extends HttpServlet {
                 long id = Long.parseLong(request.getParameter("id"));
 
                 inscriptionService.supprimer(id);
+
+            } else {
+                throw new IllegalArgumentException("Action non reconnue.");
             }
 
             response.sendRedirect(request.getContextPath() + "/inscriptions");
+
+        } catch (NumberFormatException e) {
+
+            request.setAttribute("erreur", "Identifiant invalide.");
+            request.setAttribute("inscriptions", inscriptionService.lister());
+
+            request.getRequestDispatcher("/WEB-INF/views/inscriptions.jsp")
+                   .forward(request, response);
 
         } catch (Exception e) {
 
