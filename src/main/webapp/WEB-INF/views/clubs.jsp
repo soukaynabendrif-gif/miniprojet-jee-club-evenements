@@ -1,4 +1,4 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
 <%@ page import="java.util.List, model.Club" %>
 <!DOCTYPE html>
 <html lang="fr">
@@ -27,14 +27,14 @@
         <form action="${pageContext.request.contextPath}/clubs" method="post">
             <input type="hidden" name="action" value="ajouter">
 
-            <label>Nom du club :</label>
-            <input type="text" name="nom" required>
+            <label for="nom">Nom du club :</label>
+            <input id="nom" type="text" name="nom" required>
 
-            <label>Description :</label>
-            <textarea name="description" rows="4"></textarea>
+            <label for="description">Description :</label>
+            <textarea id="description" name="description" rows="4"></textarea>
 
-            <label>Date de création :</label>
-            <input type="date" name="dateCreation" required>
+            <label for="dateCreation">Date de création :</label>
+            <input id="dateCreation" type="date" name="dateCreation" required>
 
             <button type="submit">Ajouter le club</button>
         </form>
