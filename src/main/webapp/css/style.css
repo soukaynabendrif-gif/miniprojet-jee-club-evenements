@@ -1,0 +1,206 @@
+/* ===== GENERAL ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f5;
+    color: #26352e;
+    line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+
+header {
+    background: linear-gradient(135deg, #133324, #205b40);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #d9e9df;
+    font-size: 16px;
+}
+
+/* ===== NAVIGATION ===== */
+
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+nav a {
+    color: #133324;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #27ae60;
+    color: white;
+}
+
+/* ===== MAIN ===== */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+    color: #133324;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    border-left: 5px solid #27ae60;
+    padding-left: 12px;
+}
+
+/* ===== FORMS ===== */
+
+form {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 12px 0 6px;
+    color: #244b38;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dfd8;
+    border-radius: 7px;
+    font-size: 15px;
+    background-color: #ffffff;
+    margin-bottom: 10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #27ae60;
+    box-shadow: 0 0 5px rgba(39, 174, 96, 0.2);
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #1e8449;
+}
+
+button[type="submit"] {
+    margin-top: 8px;
+}
+
+/* ===== TABLES ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+thead {
+    background-color: #133324;
+    color: white;
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: center;
+    border: 1px solid #e1e8e3;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f1f7f3;
+}
+
+tbody tr:hover {
+    background-color: #e2f3e8;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    background-color: #133324;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+
+    main {
+        width: 95%;
+        padding: 15px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}

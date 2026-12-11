@@ -29,7 +29,7 @@ public class EvenementComiteDAOImpl implements EvenementComiteDAO {
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de l'ajout", e);
         }
     }
 
@@ -61,10 +61,43 @@ public class EvenementComiteDAOImpl implements EvenementComiteDAO {
             }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de la liste", e);
         }
 
         return liste;
+    }
+
+    @Override
+    public EvenementComite trouver(long idEvenement, long idComite) {
+
+        String sql = "SELECT * FROM evenement_comite "
+                   + "WHERE id_evenement = ? AND id_comite = ?";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setLong(1, idEvenement);
+            ps.setLong(2, idComite);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+
+                    EvenementComite ec = new EvenementComite();
+
+                    ec.setIdEvenement(rs.getLong("id_evenement"));
+                    ec.setIdComite(rs.getLong("id_comite"));
+                    ec.setRoleMission(rs.getString("role_mission"));
+
+                    return ec;
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur lors de la recherche", e);
+        }
+
+        return null;
     }
 
     @Override
@@ -82,7 +115,7 @@ public class EvenementComiteDAOImpl implements EvenementComiteDAO {
             ps.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Erreur lors de la suppression", e);
         }
     }
 }

@@ -9,5 +9,7 @@ public interface EvenementComiteDAO {
 
     List<EvenementComite> listerParEvenement(long idEvenement);
 
+    EvenementComite trouver(long idEvenement, long idComite);
+
     void supprimer(long idEvenement, long idComite);
 }

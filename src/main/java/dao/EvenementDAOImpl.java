@@ -28,14 +28,14 @@ public class EvenementDAOImpl implements EvenementDAO {
             ps.executeUpdate();
 
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            throw new RuntimeException("Erreur lors de l'ajout de l'événement", ex);
         }
     }
 
     @Override
     public List<Evenement> lister() {
         List<Evenement> liste = new ArrayList<>();
-        String sql = "SELECT * FROM evenement";
+        String sql = "SELECT * FROM evenement ORDER BY id_evenement DESC";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql);
@@ -54,7 +54,7 @@ public class EvenementDAOImpl implements EvenementDAO {
             }
 
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            throw new RuntimeException("Erreur lors de la récupération des événements", ex);
         }
 
         return liste;
@@ -84,7 +84,7 @@ public class EvenementDAOImpl implements EvenementDAO {
             }
 
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            throw new RuntimeException("Erreur lors de la recherche de l'événement", ex);
         }
 
         return null;
@@ -110,7 +110,7 @@ public class EvenementDAOImpl implements EvenementDAO {
             ps.executeUpdate();
 
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            throw new RuntimeException("Erreur lors de la modification de l'événement", ex);
         }
     }
 
@@ -125,7 +125,7 @@ public class EvenementDAOImpl implements EvenementDAO {
             ps.executeUpdate();
 
         } catch (SQLException ex) {
-            ex.printStackTrace();
+            throw new RuntimeException("Erreur lors de la suppression de l'événement", ex);
         }
     }
 }
