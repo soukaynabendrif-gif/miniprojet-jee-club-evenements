@@ -1,6 +1,10 @@
 package dao;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,11 +13,12 @@ import util.DBConnection;
 
 public class MembreDAOImpl implements MembreDAO {
 
+    private static final String SELECT_BASE =
+            "SELECT id_membre, nom, prenom, email, telephone, filiere, club_id FROM membre";
+
     @Override
     public void ajouter(Membre m) {
-        String sql = "INSERT INTO membre "
-            + "(nom, prenom, email, telephone, filiere, club_id) "
-            + "VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO membre (nom, prenom, email, telephone, filiere, club_id) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -38,76 +43,8 @@ public class MembreDAOImpl implements MembreDAO {
     }
 
     @Override
-    public List<Membre> lister() {
-        List<Membre> membres = new ArrayList<>();
-        String sql = "SELECT * FROM membre";
-
-        try (Connection cn = DBConnection.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                long club = rs.getLong("club_id");
-                Long clubId = rs.wasNull() ? null : club;
-
-                Membre m = new Membre(
-                    rs.getLong("id_membre"),
-                    rs.getString("nom"),
-                    rs.getString("prenom"),
-                    rs.getString("email"),
-                    rs.getString("telephone"),
-                    rs.getString("filiere"),
-                    clubId
-                );
-
-                membres.add(m);
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return membres;
-    }
-
-    @Override
-    public Membre trouverParId(long id) {
-        String sql = "SELECT * FROM membre WHERE id_membre = ?";
-
-        try (Connection cn = DBConnection.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
-
-            ps.setLong(1, id);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    long club = rs.getLong("club_id");
-                    Long clubId = rs.wasNull() ? null : club;
-
-                    return new Membre(
-                        rs.getLong("id_membre"),
-                        rs.getString("nom"),
-                        rs.getString("prenom"),
-                        rs.getString("email"),
-                        rs.getString("telephone"),
-                        rs.getString("filiere"),
-                        clubId
-                    );
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return null;
-    }
-
-    @Override
     public void modifier(Membre m) {
-        String sql = "UPDATE membre SET nom=?, prenom=?, "
-            + "email=?, telephone=?, filiere=?, club_id=? "
-            + "WHERE id_membre=?";
+        String sql = "UPDATE membre SET nom = ?, prenom = ?, email = ?, telephone = ?, filiere = ?, club_id = ? WHERE id_membre = ?";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -134,7 +71,7 @@ public class MembreDAOImpl implements MembreDAO {
 
     @Override
     public void supprimer(long id) {
-        String sql = "DELETE FROM membre WHERE id_membre=?";
+        String sql = "DELETE FROM membre WHERE id_membre = ?";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
@@ -145,5 +82,62 @@ public class MembreDAOImpl implements MembreDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public Membre trouverParId(long id) {
+        String sql = SELECT_BASE + " WHERE id_membre = ?";
+
+        try (Connection cn = DBConnection.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setLong(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return lireMembre(rs);
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
+    @Override
+    public List<Membre> lister() {
+        List<Membre> membres = new ArrayList<>();
+        String sql = SELECT_BASE + " ORDER BY nom ASC, prenom ASC";
+
+        try (Connection cn = DBConnection.getConnection();
+             PreparedStatement ps = cn.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                membres.add(lireMembre(rs));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return membres;
+    }
+
+    private Membre lireMembre(ResultSet rs) throws SQLException {
+        long club = rs.getLong("club_id");
+        Long clubId = rs.wasNull() ? null : club;
+
+        return new Membre(
+            rs.getLong("id_membre"),
+            rs.getString("nom"),
+            rs.getString("prenom"),
+            rs.getString("email"),
+            rs.getString("telephone"),
+            rs.getString("filiere"),
+            clubId
+        );
     }
 }
