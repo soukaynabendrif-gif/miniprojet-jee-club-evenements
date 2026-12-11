@@ -11,11 +11,11 @@ public class Club {
     public Club() {}
 
     public Club(long idClub, String nom,
-                String description, Date dateCreation) {
+                 Date dateCreation,String description) {
         this.idClub = idClub;
         this.nom = nom;
-        this.description = description;
         this.dateCreation = dateCreation;
+        this.description = description;
     }
 
     public long getIdClub() { return idClub; }
@@ -24,13 +24,13 @@ public class Club {
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
     public Date getDateCreation() { return dateCreation; }
     public void setDateCreation(Date dateCreation) {
         this.dateCreation = dateCreation;
+    }
+    
+    public String getDescription() { return description; }
+    public void setDescription(String description) {
+        this.description = description;
     }
 }
