@@ -12,6 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import model.Evenement;
 import service.EvenementService;
+import service.ClubService;
 
 @WebServlet("/evenements")
 public class EvenementServlet extends HttpServlet {
@@ -19,6 +20,7 @@ public class EvenementServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private EvenementService evenementService = new EvenementService();
+    private ClubService clubService = new ClubService();
 
     @Override
     protected void doGet(HttpServletRequest request,
@@ -26,6 +28,7 @@ public class EvenementServlet extends HttpServlet {
             throws ServletException, IOException {
 
         request.setAttribute("evenements", evenementService.lister());
+        request.setAttribute("clubs", clubService.lister());
 
         request.getRequestDispatcher("/WEB-INF/views/evenements.jsp")
                .forward(request, response);
@@ -91,6 +94,7 @@ public class EvenementServlet extends HttpServlet {
 
             request.setAttribute("erreur", "Erreur : " + e.getMessage());
             request.setAttribute("evenements", evenementService.lister());
+            request.setAttribute("clubs", clubService.lister());
 
             request.getRequestDispatcher("/WEB-INF/views/evenements.jsp")
                    .forward(request, response);

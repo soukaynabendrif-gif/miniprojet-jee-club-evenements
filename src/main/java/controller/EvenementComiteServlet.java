@@ -1,6 +1,7 @@
 package controller;
 
 import java.io.IOException;
+import java.util.Collections;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -18,33 +19,37 @@ public class EvenementComiteServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
-    private EvenementComiteService service =
-            new EvenementComiteService();
+    private EvenementComiteService service;
+    private EvenementService evenementService;
+    private ComiteService comiteService;
 
-    private EvenementService evenementService =
-            new EvenementService();
-
-    private ComiteService comiteService =
-            new ComiteService();
+    @Override
+    public void init() throws ServletException {
+        service = new EvenementComiteService();
+        evenementService = new EvenementService();
+        comiteService = new ComiteService();
+    }
 
     @Override
     protected void doGet(HttpServletRequest request,
                          HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Charger les événements et les comités
+        response.setContentType("text/html;charset=UTF-8");
+
         request.setAttribute("evenements", evenementService.lister());
         request.setAttribute("comites", comiteService.lister());
 
         String id = request.getParameter("idEvenement");
 
-        // Si aucun événement n'est sélectionné
         if (id == null || id.trim().isEmpty()) {
+
             request.setAttribute("evenementComites",
-                    java.util.Collections.emptyList());
+                    Collections.emptyList());
+
         } else {
             try {
-                long idEvenement = Long.parseLong(id);
+                long idEvenement = Long.parseLong(id.trim());
 
                 if (idEvenement <= 0) {
                     response.sendError(
@@ -55,8 +60,7 @@ public class EvenementComiteServlet extends HttpServlet {
 
                 request.setAttribute("idEvenement", idEvenement);
 
-                request.setAttribute(
-                        "evenementComites",
+                request.setAttribute("evenementComites",
                         service.listerParEvenement(idEvenement));
 
             } catch (NumberFormatException e) {
@@ -91,8 +95,8 @@ public class EvenementComiteServlet extends HttpServlet {
                         "Les identifiants sont obligatoires");
             }
 
-            long idEvenement = Long.parseLong(idEvent);
-            long idComite = Long.parseLong(idCom);
+            long idEvenement = Long.parseLong(idEvent.trim());
+            long idComite = Long.parseLong(idCom.trim());
 
             if (idEvenement <= 0 || idComite <= 0) {
                 throw new IllegalArgumentException(
@@ -105,9 +109,7 @@ public class EvenementComiteServlet extends HttpServlet {
                         request.getParameter("roleMission");
 
                 EvenementComite ec = new EvenementComite(
-                        idEvenement,
-                        idComite,
-                        roleMission);
+                        idEvenement, idComite, roleMission);
 
                 service.ajouter(ec);
 
@@ -124,6 +126,11 @@ public class EvenementComiteServlet extends HttpServlet {
                     request.getContextPath()
                     + "/evenement-comites?idEvenement="
                     + idEvenement);
+
+        } catch (NumberFormatException e) {
+            response.sendError(
+                    HttpServletResponse.SC_BAD_REQUEST,
+                    "Identifiants invalides");
 
         } catch (IllegalArgumentException e) {
             response.sendError(
