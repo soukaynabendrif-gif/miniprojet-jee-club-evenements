@@ -1,5 +1,4 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-
 <%@ page import="java.util.List" %>
 <%@ page import="model.Evenement" %>
 <%@ page import="model.Comite" %>
@@ -39,7 +38,6 @@
         <input type="hidden" name="action" value="ajouter">
 
         <label>Événement :</label>
-
         <select name="idEvenement" required>
             <option value="">Choisir un événement</option>
 
@@ -50,11 +48,9 @@
                 if (evenements != null) {
                     for (Evenement evenement : evenements) {
             %>
-
                 <option value="<%= evenement.getIdEvenement() %>">
                     <%= evenement.getTitre() %>
                 </option>
-
             <%
                     }
                 }
@@ -62,7 +58,6 @@
         </select>
 
         <label>Comité :</label>
-
         <select name="idComite" required>
             <option value="">Choisir un comité</option>
 
@@ -73,11 +68,9 @@
                 if (comites != null) {
                     for (Comite comite : comites) {
             %>
-
                 <option value="<%= comite.getIdComite() %>">
                     <%= comite.getNom() %>
                 </option>
-
             <%
                     }
                 }
@@ -85,14 +78,12 @@
         </select>
 
         <label>Rôle / Mission :</label>
-
         <input type="text"
                name="roleMission"
                placeholder="Exemple : Organisation, Communication"
                required>
 
         <button type="submit">Associer le comité</button>
-
     </form>
 
     <h2>Liste des associations</h2>
@@ -108,7 +99,6 @@
         </thead>
 
         <tbody>
-
             <%
                 List<EvenementComite> associations =
                     (List<EvenementComite>) request.getAttribute("evenementComites");
@@ -116,19 +106,15 @@
                 if (associations != null && !associations.isEmpty()) {
                     for (EvenementComite ec : associations) {
             %>
-
                 <tr>
                     <td><%= ec.getIdEvenement() %></td>
                     <td><%= ec.getIdComite() %></td>
                     <td><%= ec.getRoleMission() %></td>
-
                     <td>
                         <form action="${pageContext.request.contextPath}/evenement-comites"
                               method="post">
 
-                            <input type="hidden"
-                                   name="action"
-                                   value="supprimer">
+                            <input type="hidden" name="action" value="supprimer">
 
                             <input type="hidden"
                                    name="idEvenement"
@@ -142,20 +128,16 @@
                         </form>
                     </td>
                 </tr>
-
             <%
                     }
                 } else {
             %>
-
                 <tr>
                     <td colspan="4">Aucune association trouvée.</td>
                 </tr>
-
             <%
                 }
             %>
-
         </tbody>
     </table>
 

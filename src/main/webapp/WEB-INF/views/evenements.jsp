@@ -64,8 +64,8 @@
                 if (clubs != null) {
                     for (Club club : clubs) {
             %>
-                <option value="${club.idClub}">
-                    ${club.nom}
+                <option value="<%= club.getIdClub() %>">
+                    <%= club.getNom() %>
                 </option>
             <%
                     }
@@ -98,18 +98,18 @@
                 List<Evenement> evenements =
                     (List<Evenement>) request.getAttribute("evenements");
 
-                if (evenements != null) {
+                if (evenements != null && !evenements.isEmpty()) {
                     for (Evenement evenement : evenements) {
             %>
 
             <tr>
-                <td>${evenement.idEvenement}</td>
-                <td>${evenement.titre}</td>
-                <td>${evenement.description}</td>
-                <td>${evenement.dateEvenement}</td>
-                <td>${evenement.lieu}</td>
-                <td>${evenement.capacite}</td>
-                <td>${evenement.clubId}</td>
+                <td><%= evenement.getIdEvenement() %></td>
+                <td><%= evenement.getTitre() %></td>
+                <td><%= evenement.getDescription() %></td>
+                <td><%= evenement.getDateEvenement() %></td>
+                <td><%= evenement.getLieu() %></td>
+                <td><%= evenement.getCapacite() %></td>
+                <td><%= evenement.getClubId() %></td>
 
                 <td>
                     <form action="${pageContext.request.contextPath}/evenements"
@@ -119,12 +119,12 @@
                                value="supprimer">
 
                         <input type="hidden" name="id"
-                               value="${evenement.idEvenement}">
+                               value="<%= evenement.getIdEvenement() %>">
 
                         <button type="submit">Supprimer</button>
                     </form>
 
-                    <a href="${pageContext.request.contextPath}/evenement-comites?idEvenement=${evenement.idEvenement}">
+                    <a href="${pageContext.request.contextPath}/evenement-comites?idEvenement=<%= evenement.getIdEvenement() %>">
                         Gérer les comités
                     </a>
                 </td>
@@ -132,6 +132,12 @@
 
             <%
                     }
+                } else {
+            %>
+                <tr>
+                    <td colspan="8">Aucun événement trouvé.</td>
+                </tr>
+            <%
                 }
             %>
 
