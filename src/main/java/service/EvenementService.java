@@ -8,7 +8,7 @@ import model.Evenement;
 
 public class EvenementService {
 
-    private EvenementDAO evenementDAO = new EvenementDAOImpl();
+    private final EvenementDAO evenementDAO = new EvenementDAOImpl();
 
     public void ajouter(Evenement evenement) {
 
@@ -32,11 +32,26 @@ public class EvenementService {
     }
 
     public Evenement trouverParId(long id) {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException("ID invalide");
+        }
+
         return evenementDAO.trouverParId(id);
     }
 
     public void modifier(Evenement evenement) {
-        if (evenement == null || evenement.getIdEvenement() <= 0) {
+
+        if (evenement == null
+                || evenement.getIdEvenement() <= 0
+                || evenement.getTitre() == null
+                || evenement.getTitre().trim().isEmpty()
+                || evenement.getLieu() == null
+                || evenement.getLieu().trim().isEmpty()
+                || evenement.getCapacite() <= 0
+                || evenement.getClubId() <= 0
+                || evenement.getDateEvenement() == null) {
+
             throw new IllegalArgumentException("Événement invalide");
         }
 
@@ -44,6 +59,7 @@ public class EvenementService {
     }
 
     public void supprimer(long id) {
+
         if (id <= 0) {
             throw new IllegalArgumentException("ID invalide");
         }

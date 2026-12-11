@@ -8,7 +8,7 @@ import model.EvenementComite;
 
 public class EvenementComiteService {
 
-    private EvenementComiteDAO ecDAO = new EvenementComiteDAOImpl();
+    private final EvenementComiteDAO ecDAO = new EvenementComiteDAOImpl();
 
     public void ajouter(EvenementComite ec) {
 
@@ -25,6 +25,11 @@ public class EvenementComiteService {
     }
 
     public List<EvenementComite> listerParEvenement(long idEvenement) {
+
+        if (idEvenement <= 0) {
+            throw new IllegalArgumentException("Identifiant evenement invalide");
+        }
+
         return ecDAO.listerParEvenement(idEvenement);
     }
 
