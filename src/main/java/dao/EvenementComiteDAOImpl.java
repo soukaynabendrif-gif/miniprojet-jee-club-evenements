@@ -38,8 +38,8 @@ public class EvenementComiteDAOImpl implements EvenementComiteDAO {
 
         List<EvenementComite> liste = new ArrayList<>();
 
-        String sql = "SELECT * FROM evenement_comite "
-                   + "WHERE id_evenement = ?";
+        String sql = "SELECT id_evenement, id_comite, role_mission "
+                   + "FROM evenement_comite WHERE id_evenement = ?";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -70,7 +70,8 @@ public class EvenementComiteDAOImpl implements EvenementComiteDAO {
     @Override
     public EvenementComite trouver(long idEvenement, long idComite) {
 
-        String sql = "SELECT * FROM evenement_comite "
+        String sql = "SELECT id_evenement, id_comite, role_mission "
+                   + "FROM evenement_comite "
                    + "WHERE id_evenement = ? AND id_comite = ?";
 
         try (Connection con = DBConnection.getConnection();

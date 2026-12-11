@@ -1,7 +1,8 @@
 package dao;
 
-import java.util.List;
+
 import model.Club;
+import java.util.List;
 
 public interface ClubDAO {
 

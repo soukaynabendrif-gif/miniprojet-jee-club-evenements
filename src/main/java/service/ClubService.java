@@ -1,9 +1,10 @@
 package service;
 
 import java.util.List;
+import model.Club;
+
 import dao.ClubDAO;
 import dao.ClubDAOImpl;
-import model.Club;
 
 public class ClubService {
 

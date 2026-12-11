@@ -2,9 +2,9 @@ package service;
 
 import java.util.List;
 
+import model.Comite;
 import dao.ComiteDAO;
 import dao.ComiteDAOImpl;
-import model.Comite;
 
 public class ComiteService {
 

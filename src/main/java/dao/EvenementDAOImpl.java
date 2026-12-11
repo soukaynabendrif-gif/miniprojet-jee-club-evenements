@@ -35,7 +35,10 @@ public class EvenementDAOImpl implements EvenementDAO {
     @Override
     public List<Evenement> lister() {
         List<Evenement> liste = new ArrayList<>();
-        String sql = "SELECT * FROM evenement ORDER BY id_evenement DESC";
+
+        String sql = "SELECT id_evenement, titre, description, date_evenement, "
+                   + "lieu, capacite, club_id "
+                   + "FROM evenement ORDER BY id_evenement DESC";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql);
@@ -62,7 +65,9 @@ public class EvenementDAOImpl implements EvenementDAO {
 
     @Override
     public Evenement trouverParId(long id) {
-        String sql = "SELECT * FROM evenement WHERE id_evenement=?";
+        String sql = "SELECT id_evenement, titre, description, date_evenement, "
+                   + "lieu, capacite, club_id "
+                   + "FROM evenement WHERE id_evenement = ?";
 
         try (Connection cn = DBConnection.getConnection();
              PreparedStatement ps = cn.prepareStatement(sql)) {
