@@ -1,7 +1,8 @@
 package dao;
 
-import java.util.List;
 import model.Comite;
+import java.util.List;
+
 
 public interface ComiteDAO {
     void ajouter(Comite comite);
