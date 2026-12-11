@@ -1,12 +1,17 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
+<%@ page import="java.util.List" %>
+<%@ page import="model.Evenement" %>
+<%@ page import="model.Comite" %>
+<%@ page import="model.EvenementComite" %>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <title>Comités des Événements</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 
@@ -34,30 +39,60 @@
         <input type="hidden" name="action" value="ajouter">
 
         <label>Événement :</label>
+
         <select name="idEvenement" required>
             <option value="">Choisir un événement</option>
-            <c:forEach var="evenement" items="${evenements}">
-                <option value="${evenement.idEvenement}">
-                    ${evenement.titre}
+
+            <%
+                List<Evenement> evenements =
+                    (List<Evenement>) request.getAttribute("evenements");
+
+                if (evenements != null) {
+                    for (Evenement evenement : evenements) {
+            %>
+
+                <option value="<%= evenement.getIdEvenement() %>">
+                    <%= evenement.getTitre() %>
                 </option>
-            </c:forEach>
+
+            <%
+                    }
+                }
+            %>
         </select>
 
         <label>Comité :</label>
+
         <select name="idComite" required>
             <option value="">Choisir un comité</option>
-            <c:forEach var="comite" items="${comites}">
-                <option value="${comite.idComite}">
-                    ${comite.nom}
+
+            <%
+                List<Comite> comites =
+                    (List<Comite>) request.getAttribute("comites");
+
+                if (comites != null) {
+                    for (Comite comite : comites) {
+            %>
+
+                <option value="<%= comite.getIdComite() %>">
+                    <%= comite.getNom() %>
                 </option>
-            </c:forEach>
+
+            <%
+                    }
+                }
+            %>
         </select>
 
         <label>Rôle / Mission :</label>
-        <input type="text" name="roleMission"
-               placeholder="Exemple : Organisation, Communication">
+
+        <input type="text"
+               name="roleMission"
+               placeholder="Exemple : Organisation, Communication"
+               required>
 
         <button type="submit">Associer le comité</button>
+
     </form>
 
     <h2>Liste des associations</h2>
@@ -73,24 +108,54 @@
         </thead>
 
         <tbody>
-            <c:forEach var="ec" items="${evenementComites}">
+
+            <%
+                List<EvenementComite> associations =
+                    (List<EvenementComite>) request.getAttribute("evenementComites");
+
+                if (associations != null && !associations.isEmpty()) {
+                    for (EvenementComite ec : associations) {
+            %>
+
                 <tr>
-                    <td>${ec.idEvenement}</td>
-                    <td>${ec.idComite}</td>
-                    <td>${ec.roleMission}</td>
+                    <td><%= ec.getIdEvenement() %></td>
+                    <td><%= ec.getIdComite() %></td>
+                    <td><%= ec.getRoleMission() %></td>
+
                     <td>
                         <form action="${pageContext.request.contextPath}/evenement-comites"
                               method="post">
-                            <input type="hidden" name="action" value="supprimer">
-                            <input type="hidden" name="idEvenement"
-                                   value="${ec.idEvenement}">
-                            <input type="hidden" name="idComite"
-                                   value="${ec.idComite}">
+
+                            <input type="hidden"
+                                   name="action"
+                                   value="supprimer">
+
+                            <input type="hidden"
+                                   name="idEvenement"
+                                   value="<%= ec.getIdEvenement() %>">
+
+                            <input type="hidden"
+                                   name="idComite"
+                                   value="<%= ec.getIdComite() %>">
+
                             <button type="submit">Supprimer</button>
                         </form>
                     </td>
                 </tr>
-            </c:forEach>
+
+            <%
+                    }
+                } else {
+            %>
+
+                <tr>
+                    <td colspan="4">Aucune association trouvée.</td>
+                </tr>
+
+            <%
+                }
+            %>
+
         </tbody>
     </table>
 
