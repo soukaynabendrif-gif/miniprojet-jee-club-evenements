@@ -8,10 +8,9 @@ import model.Membre;
 
 public class MembreService {
 
-    private MembreDAO membreDAO = new MembreDAOImpl();
+    private final MembreDAO membreDAO = new MembreDAOImpl();
 
     public void ajouter(Membre membre) {
-
         if (membre == null
                 || membre.getNom() == null
                 || membre.getNom().trim().isEmpty()
@@ -19,19 +18,10 @@ public class MembreService {
                 || membre.getPrenom().trim().isEmpty()
                 || membre.getEmail() == null
                 || membre.getEmail().trim().isEmpty()) {
-
             throw new IllegalArgumentException("Informations obligatoires manquantes");
         }
 
         membreDAO.ajouter(membre);
-    }
-
-    public List<Membre> lister() {
-        return membreDAO.lister();
-    }
-
-    public Membre trouverParId(long id) {
-        return membreDAO.trouverParId(id);
     }
 
     public void modifier(Membre membre) {
@@ -51,7 +41,6 @@ public class MembreService {
     }
 
     public void rejoindreClub(long idMembre, long idClub) {
-
         Membre membre = membreDAO.trouverParId(idMembre);
 
         if (membre == null) {
@@ -68,7 +57,6 @@ public class MembreService {
     }
 
     public void quitterClub(long idMembre) {
-
         Membre membre = membreDAO.trouverParId(idMembre);
 
         if (membre == null) {
@@ -77,5 +65,13 @@ public class MembreService {
 
         membre.setClubId(null);
         membreDAO.modifier(membre);
+    }
+
+    public List<Membre> lister() {
+        return membreDAO.lister();
+    }
+
+    public Membre trouverParId(long id) {
+        return membreDAO.trouverParId(id);
     }
 }
