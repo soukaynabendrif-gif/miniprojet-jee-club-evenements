@@ -12,17 +12,22 @@ import util.DBConnection;
 
 public class InscriptionDAOImpl implements InscriptionDAO {
 
+    private static final String SELECT_BASE =
+            "SELECT id_inscription, date_inscription, statut, membre_id, evenement_id FROM inscription";
+
     @Override
     public void ajouter(Inscription inscription) {
 
-        String sql = "INSERT INTO inscription "
-                   + "(statut, membre_id, evenement_id) "
-                   + "VALUES (?, ?, ?)";
+        String sql = "INSERT INTO inscription (statut, membre_id, evenement_id) VALUES (?, ?, ?)";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, inscription.getStatut());
+            String statut = (inscription.getStatut() == null || inscription.getStatut().isBlank())
+                    ? "CONFIRMEE"
+                    : inscription.getStatut();
+
+            ps.setString(1, statut);
             ps.setLong(2, inscription.getMembreId());
             ps.setLong(3, inscription.getEvenementId());
 
@@ -34,106 +39,9 @@ public class InscriptionDAOImpl implements InscriptionDAO {
     }
 
     @Override
-    public List<Inscription> lister() {
-
-        List<Inscription> liste = new ArrayList<>();
-
-        String sql = "SELECT * FROM inscription";
-
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                liste.add(lireInscription(rs));
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return liste;
-    }
-
-    @Override
-    public List<Inscription> listerParMembre(long idMembre) {
-
-        List<Inscription> liste = new ArrayList<>();
-
-        String sql = "SELECT * FROM inscription WHERE membre_id = ?";
-
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setLong(1, idMembre);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    liste.add(lireInscription(rs));
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return liste;
-    }
-
-    @Override
-    public List<Inscription> listerParEvenement(long idEvenement) {
-
-        List<Inscription> liste = new ArrayList<>();
-
-        String sql = "SELECT * FROM inscription WHERE evenement_id = ?";
-
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setLong(1, idEvenement);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    liste.add(lireInscription(rs));
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return liste;
-    }
-
-    @Override
-    public Inscription trouverParId(long id) {
-
-        String sql = "SELECT * FROM inscription WHERE id_inscription = ?";
-
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setLong(1, id);
-
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return lireInscription(rs);
-                }
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return null;
-    }
-
-    @Override
     public void modifier(Inscription inscription) {
 
-        String sql = "UPDATE inscription SET statut = ?, "
-                   + "membre_id = ?, evenement_id = ? "
-                   + "WHERE id_inscription = ?";
+        String sql = "UPDATE inscription SET statut = ?, membre_id = ?, evenement_id = ? WHERE id_inscription = ?";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -167,10 +75,101 @@ public class InscriptionDAOImpl implements InscriptionDAO {
     }
 
     @Override
+    public Inscription trouverParId(long id) {
+
+        String sql = SELECT_BASE + " WHERE id_inscription = ?";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setLong(1, id);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return lireInscription(rs);
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
+    @Override
+    public List<Inscription> lister() {
+
+        List<Inscription> liste = new ArrayList<>();
+        String sql = SELECT_BASE + " ORDER BY date_inscription DESC";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                liste.add(lireInscription(rs));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return liste;
+    }
+
+    @Override
+    public List<Inscription> listerParMembre(long idMembre) {
+
+        List<Inscription> liste = new ArrayList<>();
+        String sql = SELECT_BASE + " WHERE membre_id = ? ORDER BY date_inscription DESC";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setLong(1, idMembre);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    liste.add(lireInscription(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return liste;
+    }
+
+    @Override
+    public List<Inscription> listerParEvenement(long idEvenement) {
+
+        List<Inscription> liste = new ArrayList<>();
+        String sql = SELECT_BASE + " WHERE evenement_id = ? ORDER BY date_inscription DESC";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setLong(1, idEvenement);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    liste.add(lireInscription(rs));
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return liste;
+    }
+
+    @Override
     public int compterParEvenement(long idEvenement) {
 
-        String sql = "SELECT COUNT(*) FROM inscription "
-                   + "WHERE evenement_id = ?";
+        String sql = "SELECT COUNT(*) FROM inscription WHERE evenement_id = ?";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
