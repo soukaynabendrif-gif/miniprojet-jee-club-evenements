@@ -9,11 +9,11 @@ public class Comite {
     public Comite() {}
 
     public Comite(long idComite, String nom,
-                  String description, long clubId) {
+                   long clubId,String description) {
         this.idComite = idComite;
         this.nom = nom;
-        this.description = description;
         this.clubId = clubId;
+        this.description = description;
     }
 
     public long getIdComite() { return idComite; }
@@ -21,12 +21,12 @@ public class Comite {
 
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
+    
+    public long getClubId() { return clubId; }
+    public void setClubId(long clubId) { this.clubId = clubId; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) {
         this.description = description;
     }
-
-    public long getClubId() { return clubId; }
-    public void setClubId(long clubId) { this.clubId = clubId; }
 }
