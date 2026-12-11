@@ -39,8 +39,8 @@ public class ComiteDAOImpl implements ComiteDAO {
                 liste.add(new Comite(
                     rs.getLong("id_comite"),
                     rs.getString("nom"),
-                    rs.getString("description"),
-                    rs.getLong("club_id")
+                    rs.getLong("club_id"),
+                    rs.getString("description")
                 ));
             }
 
@@ -65,8 +65,8 @@ public class ComiteDAOImpl implements ComiteDAO {
                     return new Comite(
                         rs.getLong("id_comite"),
                         rs.getString("nom"),
-                        rs.getString("description"),
-                        rs.getLong("club_id")
+                        rs.getLong("club_id"),
+                        rs.getString("description")
                     );
                 }
             }

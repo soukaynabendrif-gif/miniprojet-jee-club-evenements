@@ -42,8 +42,8 @@ public class ClubDAOImpl implements ClubDAO {
                 Club club = new Club(
                     rs.getLong("id_club"),
                     rs.getString("nom"),
-                    rs.getString("description"),
-                    rs.getDate("date_creation")
+                    rs.getDate("date_creation"),
+                    rs.getString("description")
                 );
                 clubs.add(club);
             }
@@ -69,8 +69,8 @@ public class ClubDAOImpl implements ClubDAO {
                     return new Club(
                         rs.getLong("id_club"),
                         rs.getString("nom"),
-                        rs.getString("description"),
-                        rs.getDate("date_creation")
+                        rs.getDate("date_creation"),
+                        rs.getString("description")
                     );
                 }
             }
