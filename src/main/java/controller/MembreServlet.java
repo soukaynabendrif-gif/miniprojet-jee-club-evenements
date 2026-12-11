@@ -23,6 +23,9 @@ public class MembreServlet extends HttpServlet {
                          HttpServletResponse response)
             throws ServletException, IOException {
 
+        request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
+
         request.setAttribute("membres", membreService.lister());
 
         request.getRequestDispatcher("/WEB-INF/views/membres.jsp")
@@ -35,6 +38,7 @@ public class MembreServlet extends HttpServlet {
             throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
 
         String action = request.getParameter("action");
 
@@ -69,9 +73,20 @@ public class MembreServlet extends HttpServlet {
                 long idMembre = Long.parseLong(request.getParameter("idMembre"));
 
                 membreService.quitterClub(idMembre);
+
+            } else {
+                throw new IllegalArgumentException("Action non reconnue.");
             }
 
             response.sendRedirect(request.getContextPath() + "/membres");
+
+        } catch (NumberFormatException e) {
+
+            request.setAttribute("erreur", "Identifiant invalide.");
+            request.setAttribute("membres", membreService.lister());
+
+            request.getRequestDispatcher("/WEB-INF/views/membres.jsp")
+                   .forward(request, response);
 
         } catch (Exception e) {
 
